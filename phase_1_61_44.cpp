@@ -1,0 +1,25 @@
+#include<bits/stdc++.h>
+using namespace std;
+bool cms(pair<int , int> a , pair<int , int> b){
+    return a.second < b.second;
+}
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+        int n; cin >> n;
+        vector<pair<int , int >> v;
+        for(int i = 1; i <= n; i++){
+            int a , b; cin >> a >> b;
+            v.push_back(make_pair(a , b));
+        }
+        sort(v.begin() , v.end() , cms);
+        int max_end = -1 , ans = 0;
+        for(int i = 0; i < n; i++){
+            if(v[i].first >= max_end){
+                ans++;
+                max_end = v[i].second;
+            }
+        }
+        cout << ans << '\n';
+    return 0;
+}
